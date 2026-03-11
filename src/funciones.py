@@ -1,29 +1,25 @@
-from typing import List, Optional
+from typing import List
 
-def maxima_nota(notas: List[float], validar_rango: bool = True) -> Optional[float]:
+def cantidad_perdidas(notas: List[float]) -> int:
     """
-    Devuelve la nota máxima de la lista.
+    Devuelve la cantidad de notas menores que 3 (perdidas).
 
-    - Si la lista está vacía devuelve None.
+    - Si la lista está vacía devuelve 0.
     - Convierte cada elemento a float; si no es convertible lanza ValueError.
-    - Si validar_rango=True verifica que cada nota esté en [0,5] y lanza ValueError si no.
+    - No valida rango por defecto (pero podría hacerse si lo deseas).
     """
 
     if not notas:
-        return None
+        return 0
 
-    max_val: Optional[float] = None
-
+    contador = 0
     for i, n in enumerate(notas):
         try:
             num = float(n)
         except (TypeError, ValueError):
             raise ValueError(f"Elemento en posición {i} no es un número válido: {n!r}")
 
-        if validar_rango and not (0.0 <= num <= 5.0):
-            raise ValueError(f"Nota fuera de rango [0,5] en posición {i}: {num}")
+        if num < 3.0:
+            contador += 1
 
-        if (max_val is None) or (num > max_val):
-            max_val = num
-
-    return max_val
+    return contador
